@@ -1,0 +1,1 @@
+DELETE FROM rooms WHERE id=999 RETURNING id;
