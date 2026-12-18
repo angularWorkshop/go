@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "steps": [
+    "backup",
+    "restore-check",
+    "expand",
+    "start-candidate",
+    "check-readiness",
+    "rollback",
+    "verify-previous"
+  ],
+  "readinessPath": "/readyz",
+  "expectedCandidateStatus": 503
+}
