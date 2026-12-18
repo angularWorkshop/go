@@ -1,0 +1,1 @@
+-- Each candidate receives a new disposable database. No production URL is used.
