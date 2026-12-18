@@ -1,0 +1,17 @@
+# Integers, fractions and division
+
+Compiling starter for S02-T04-E01. Compute rent in whole kopecks, complete seat groups and leftover seats.
+
+
+
+Required stdout, including the final newline:
+
+```text
+Cost kopecks: 3897
+Full groups: 2
+Remaining seats: 5
+```
+
+Exit 0; empty stderr; format main.go with gofmt. In the embedded terminal use npm run run to see output, npm run format to apply gofmt, and npm test to run the supplied checks. The runtime automatically rechecks saved source. The grader mutates declared inputs and observes public result types and values. A fixed copy of this output is not a solution. Keep initialized inputs on separate lines and the final brace on its own line.
+
+The starter intentionally computes incorrect values. It builds but must fail the target checks.
