@@ -1,0 +1,17 @@
+package main
+
+import (
+	"context"
+)
+
+func main() {}
+
+type Store interface{ Reserve() bool }
+type Trial struct {
+	Successes int
+	Attempts  int
+}
+
+func RunTrial(ctx context.Context, s Store, attempts int) (Trial, error) {
+	return Trial{Successes: 1, Attempts: attempts}, nil
+}

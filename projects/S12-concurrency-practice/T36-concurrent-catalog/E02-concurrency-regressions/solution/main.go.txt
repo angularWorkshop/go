@@ -1,0 +1,51 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"sync"
+)
+
+func main() {}
+
+type Store interface{ Reserve() bool }
+type Trial struct {
+	Successes int
+	Attempts  int
+}
+
+func RunTrial(ctx context.Context, s Store, attempts int) (Trial, error) {
+	if attempts < 1 {
+		return Trial{}, errors.New("invalid attempts")
+	}
+	start := make(chan struct{})
+	done := make(chan bool, attempts)
+	var wg sync.WaitGroup
+	for i := 0; i < attempts; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			select {
+			case <-ctx.Done():
+				return
+			case <-start:
+			}
+			done <- s.Reserve()
+		}()
+	}
+	close(start)
+	finished := make(chan struct{})
+	go func() { wg.Wait(); close(done); close(finished) }()
+	select {
+	case <-ctx.Done():
+		return Trial{}, ctx.Err()
+	case <-finished:
+	}
+	result := Trial{Attempts: attempts}
+	for ok := range done {
+		if ok {
+			result.Successes++
+		}
+	}
+	return result, nil
+}

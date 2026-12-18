@@ -1,0 +1,19 @@
+# Integers, fractions and division
+
+Reference solution for S02-T04-E01. Compute rent in whole kopecks, complete seat groups and leftover seats.
+
+Only main.go is editable. go.mod and the trusted grader are provided; no extra functions, collections, interfaces, branches or loops are required. The full contract and input ranges are in ../practice-contract.json and ../theory.en.md. Keep hours and all money as int64; seat results are int.
+
+Required stdout, including the final newline:
+
+```text
+Cost kopecks: 3897
+Full groups: 2
+Remaining seats: 5
+```
+
+Exit 0; empty stderr; format main.go with gofmt. In the embedded terminal use npm run run to see output, npm run format to apply gofmt, and npm test to run the supplied checks. The runtime automatically rechecks saved source. The grader mutates declared inputs and observes public result types and values. A fixed copy of this output is not a solution. Keep initialized inputs on separate lines and the final brace on its own line.
+
+The walkthrough explains the calculations; this is not the only accepted implementation.
+
+Native verification is recorded in ../verification.json. Browser/WASI support and the pinned Go 1.27.4 run must be verified by the orchestrator; this README does not claim either passed. Russian instructions: README.ru.md.
