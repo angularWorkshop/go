@@ -1,0 +1,16 @@
+{
+  "command": "node verify-native.mjs S18-T60-E02",
+  "workingDirectory": "S18-final-project",
+  "runtime": "Go1.27.4;PostgreSQL17;offline-cache",
+  "publicReady": false,
+  "facts": {
+    "name": "TrimSpace;ToLower;1..80-codepoints;global-key;no-NFC",
+    "money": "int64-BYN-kopecks;0..10000000",
+    "id": "positive-int64",
+    "interval": "UTC;[start,end);active-only",
+    "owner": "verified-session-only",
+    "migration": "repeatable;preserve-ID-display-name-history;locked-legacy",
+    "evidence": "local-author-only;not-public;not-production-ready",
+    "limitations": "public-runner;browser;HTTPS-cookie-proxy;rate-limit;security-audit;uncooperative-code"
+  }
+}
