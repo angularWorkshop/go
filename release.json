@@ -1,0 +1,9 @@
+{
+  "previousVersion": "v1",
+  "candidateVersion": "v2",
+  "rollbackVersion": "v2",
+  "failureStatus": 503,
+  "verifyRequests": true,
+  "mountDockerSocket": false,
+  "environment": "ephemeral-author-owned"
+}
