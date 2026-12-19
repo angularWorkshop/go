@@ -1,15 +1,37 @@
 # Exports, internal and application wiring
 
-S06-T16-E02 · Starter project
+**S06-T16-E02 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/eab34fb7-05eb-4d36-ba3a-74eb5fcc0485/exercise/60003859-30d6-4e12-ac71-2406a031e823) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-16-exercise-02-package-boundaries) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-16-exercise-02-package-boundaries)
+[Edutec lesson](https://courses.edutec.it.com/go/section/eab34fb7-05eb-4d36-ba3a-74eb5fcc0485/exercise/60003859-30d6-4e12-ac71-2406a031e823) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-16-exercise-02-package-boundaries) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-16-exercise-02-package-boundaries) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+The starter intentionally contains an import cycle and does not build. Edit internal/catalog/catalog.go and internal/report/report.go; go.mod, cmd/report/main.go and tests are supplied and immutable. for the full task.
 
-`go build ./...`
+After the fix: go build ./...; go test -count=1 ./...; go run ./cmd/report. Expected output: Rooms: 2 followed by Seats: 10, each ending with a newline. Go 1.27.4, no external dependencies.
 
-For an output task, run `go run .` after editing and compare its output with the lesson.
+This project targets the server runner. The browser integration is not published yet; local author validation does not establish application readiness.
 
-[Project instructions](TASK.md)
+[Original task notes](TASK.md)
+
+## Project files
+
+- Edit only: `internal/catalog/catalog.go`, `internal/report/report.go`.
+- Related files and checks: `cmd/report/main.go`, `go.mod`.
+- Go version: `1.27.4`. Check it with `go version`.
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-16-exercise-02-package-boundaries --single-branch https://github.com/angularWorkshop/go.git lesson-topic-16-exercise-02-package-boundaries
+cd lesson-topic-16-exercise-02-package-boundaries
+```
+
+```sh
+go version
+go build ./...
+```
+
+This branch ships no public Go tests. `go build` checks compilation, not behaviour; compare the result against the lesson scenario. The full test suite is not part of this public project.
