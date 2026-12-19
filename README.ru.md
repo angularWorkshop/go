@@ -1,15 +1,41 @@
 # Добавить контекст и сохранить причину ошибки
 
-S06-T18-E01 · Стартовый проект
+**S06-T18-E01 · Стартовый проект**
 
-[Урок](https://courses.edutec.it.com/go/section/eab34fb7-05eb-4d36-ba3a-74eb5fcc0485/exercise/2067a56d-23c5-4d46-8232-fb5f9055f1b4) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-18-exercise-01-wrap-and-inspect) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-18-exercise-01-wrap-and-inspect)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/eab34fb7-05eb-4d36-ba3a-74eb5fcc0485/exercise/2067a56d-23c5-4d46-8232-fb5f9055f1b4) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-18-exercise-01-wrap-and-inspect) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-18-exercise-01-wrap-and-inspect) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Полное условие: theory.md. Меняй только service.go. Сохрани go.mod и доверенные тесты. Команды: gofmt -w service.go; go test -count=1 ./... . Используется Go 1.27.4 без внешних зависимостей.
 
-`go build ./...`
+Этот native-проект ещё не подключён к браузерному серверному runner на сайте. Локальная проверка не является подтверждением публикации.
 
-Для задания с выводом запускай `go run .` после исправления и сравни результат с ожидаемым в уроке.
+[Исходное условие](TASK.ru.md)
 
-[Краткое условие и ограничения](TASK.ru.md)
+## Карта проекта
+
+- Меняй только: `service.go`.
+- Файлы для чтения и проверки: `go.mod`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Что сверить в результате
+
+- errors.Is работает после обёртки
+- Контекст содержит ID операции без секретов
+- Другие ошибки не становятся not found
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch lesson-topic-18-exercise-01-wrap-and-inspect --single-branch https://github.com/angularWorkshop/go.git lesson-topic-18-exercise-01-wrap-and-inspect
+cd lesson-topic-18-exercise-01-wrap-and-inspect
+```
+
+```sh
+go version
+go build ./...
+```
+
+В этой ветке нет открытых Go-тестов. `go build` проверяет сборку, но не поведение: сверяй результат по сценарию урока. Полный набор проверок не входит в публичный проект.
