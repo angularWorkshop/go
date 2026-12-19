@@ -1,11 +1,29 @@
 # Joining bookings with room names
 
-S13-T38-E02 · Starter project
+**S13-T38-E02 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/abd07ac0-5ea4-4a5a-85ca-c470e40ef614/exercise/725fd33e-b405-4683-8874-814724e4370c) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-38-exercise-02-joins) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-38-exercise-02-joins)
+[Edutec lesson](https://courses.edutec.it.com/go/section/abd07ac0-5ea4-4a5a-85ca-c470e40ef614/exercise/725fd33e-b405-4683-8874-814724e4370c) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-38-exercise-02-joins) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-38-exercise-02-joins) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Use PostgreSQL 17 and a disposable practice database. Initialize it with `psql -X -v ON_ERROR_STOP=1 -d <practice-db> -f provided/setup.sql`. Then execute the SQL files in the order specified by the exercise.
+Edit only bookings.sql, rooms.sql. Setup and trusted checks are supplied. Execution requires a separate disposable PostgreSQL database, never production.
 
-[Project instructions](TASK.md)
+[Original task notes](TASK.md)
+
+## Project files
+
+- Edit only: `bookings.sql`, `rooms.sql`.
+- Related files and checks: `provided/setup.sql`.
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-38-exercise-02-joins --single-branch https://github.com/angularWorkshop/go.git lesson-topic-38-exercise-02-joins
+cd lesson-topic-38-exercise-02-joins
+```
+
+For SQL work, use a **separate PostgreSQL 17 practice database** with no real data. `EDUTEC_TEST_DSN` must point only to that database: checks may write to or reset its practice tables.
+
+Open `psql` against the practice DSN. Load the sample data from `provided/setup.sql` when needed; start with an empty practice database for schema-creation exercises. Run the relevant SQL file and compare rows, ordering, or constraints with the task.
