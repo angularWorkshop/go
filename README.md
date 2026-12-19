@@ -1,15 +1,35 @@
 # Returning a field error without parsing text
 
-S06-T18-E02 · Starter project
+**S06-T18-E02 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/eab34fb7-05eb-4d36-ba3a-74eb5fcc0485/exercise/cc1e8d4c-cd42-496f-a8c4-7c326950795a) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-18-exercise-02-typed-errors) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-18-exercise-02-typed-errors)
+[Edutec lesson](https://courses.edutec.it.com/go/section/eab34fb7-05eb-4d36-ba3a-74eb5fcc0485/exercise/cc1e8d4c-cd42-496f-a8c4-7c326950795a) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-18-exercise-02-typed-errors) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-18-exercise-02-typed-errors) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+Edit only validation.go. Keep go.mod and trusted tests. Commands: gofmt -w validation.go; go test -count=1 ./... . Uses Go 1.27.4 without external dependencies.
 
-`go build ./...`
+This native project is not connected to the website browser runner yet. Local author execution is not publication evidence.
 
-For an output task, run `go run .` after editing and compare its output with the lesson.
+[Original task notes](TASK.md)
 
-[Project instructions](TASK.md)
+## Project files
+
+- Edit only: `validation.go`.
+- Related files and checks: `go.mod`.
+- Go version: `1.27.4`. Check it with `go version`.
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-18-exercise-02-typed-errors --single-branch https://github.com/angularWorkshop/go.git lesson-topic-18-exercise-02-typed-errors
+cd lesson-topic-18-exercise-02-typed-errors
+```
+
+```sh
+go version
+go build ./...
+```
+
+This branch ships no public Go tests. `go build` checks compilation, not behaviour; compare the result against the lesson scenario. The full test suite is not part of this public project.
