@@ -1,15 +1,41 @@
 # Превратить Room в JSON и обратно
 
-S07-T19-E01 · Стартовый проект
+**S07-T19-E01 · Стартовый проект**
 
-[Урок](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/cde2f8db-6fdd-4037-a143-f2a71fb3dfa9) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-19-exercise-01-json-encoding) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-19-exercise-01-json-encoding)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/cde2f8db-6fdd-4037-a143-f2a71fb3dfa9) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-19-exercise-01-json-encoding) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-19-exercise-01-json-encoding) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Полное условие: theory.md. Меняй только room.go. Остальные исходники, go.mod и тесты предоставлены. Команды: gofmt -w room.go; go test -count=1 ./... . Go 1.27.4, без внешних зависимостей.
 
-`go build ./...`
+Native-проект ещё не подключён к браузерной среде на сайте. Локальная проверка не означает публикацию.
 
-Для задания с выводом запускай `go run .` после исправления и сравни результат с ожидаемым в уроке.
+[Исходное условие](TASK.ru.md)
 
-[Краткое условие и ограничения](TASK.ru.md)
+## Карта проекта
+
+- Меняй только: `room.go`.
+- Файлы для чтения и проверки: `go.mod`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Что сверить в результате
+
+- Имена JSON-полей совпадают с контрактом
+- Невалидный JSON даёт ошибку
+- Строка вместо числа не принимается
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch lesson-topic-19-exercise-01-json-encoding --single-branch https://github.com/angularWorkshop/go.git lesson-topic-19-exercise-01-json-encoding
+cd lesson-topic-19-exercise-01-json-encoding
+```
+
+```sh
+go version
+go build ./...
+```
+
+В этой ветке нет открытых Go-тестов. `go build` проверяет сборку, но не поведение: сверяй результат по сценарию урока. Полный набор проверок не входит в публичный проект.
