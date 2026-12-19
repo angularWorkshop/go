@@ -1,15 +1,41 @@
 # Читать через io.Reader и закрывать ресурс вовремя
 
-S07-T20-E01 · Стартовый проект
+**S07-T20-E01 · Стартовый проект**
 
-[Урок](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/e03bae4b-9121-476e-9ee4-4344aabc4c7a) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-20-exercise-01-reader-writer-defer) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-20-exercise-01-reader-writer-defer)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/e03bae4b-9121-476e-9ee4-4344aabc4c7a) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-20-exercise-01-reader-writer-defer) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-20-exercise-01-reader-writer-defer) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Полное условие: theory.md. Меняй только io.go. Остальные исходники и проверки предоставлены. Команды: gofmt -w io.go; go test -count=1 ./... . Go 1.27.4, без сети. Файловые проверки создают только собственные временные папки.
 
-`go build ./...`
+Браузерный native-runner для этого проекта ещё не опубликован. Локальное выполнение не является подтверждением работы на сайте.
 
-Для задания с выводом запускай `go run .` после исправления и сравни результат с ожидаемым в уроке.
+[Исходное условие](TASK.ru.md)
 
-[Краткое условие и ограничения](TASK.ru.md)
+## Карта проекта
+
+- Меняй только: `io.go`.
+- Файлы для чтения и проверки: `go.mod`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Что сверить в результате
+
+- Передаются ошибки чтения и записи
+- Превышение лимита обнаружено, а не молча усечено
+- Нет defer у неуспешно открытого ресурса
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch lesson-topic-20-exercise-01-reader-writer-defer --single-branch https://github.com/angularWorkshop/go.git lesson-topic-20-exercise-01-reader-writer-defer
+cd lesson-topic-20-exercise-01-reader-writer-defer
+```
+
+```sh
+go version
+go build ./...
+```
+
+В этой ветке нет открытых Go-тестов. `go build` проверяет сборку, но не поведение: сверяй результат по сценарию урока. Полный набор проверок не входит в публичный проект.
