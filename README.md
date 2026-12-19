@@ -1,15 +1,40 @@
 # Building a middleware chain and request IDs
 
-S10-T29-E01 · Starter project
+**S10-T29-E01 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/ed0cdf41-d695-4c8d-af36-013d00ef676e/exercise/6418b708-4e67-4de1-89a8-cdd5820f65e6) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-29-exercise-01-middleware-chain) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-29-exercise-01-middleware-chain)
+[Edutec lesson](https://courses.edutec.it.com/go/section/ed0cdf41-d695-4c8d-af36-013d00ef676e/exercise/6418b708-4e67-4de1-89a8-cdd5820f65e6) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-29-exercise-01-middleware-chain) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-29-exercise-01-middleware-chain) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+Wrap a handler with request identification and duration recording.
 
-`go test ./...`
+Edit only lesson.go. Other source files and go.mod are supplied.
 
-The starter can fail some tests until you implement the task. The lesson gives the contract and inputs.
+Native educational practice without a published browser runner. Do not expose this unauthenticated API to the internet.
 
-[Project instructions](TASK.md)
+[Original task notes](TASK.md)
+
+## Project files
+
+- Edit only: `lesson.go`.
+- Related files and checks: `go.mod`, `lesson_test.go`, `main.go`.
+- Go version: `1.27.4`. Check it with `go version`.
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-29-exercise-01-middleware-chain --single-branch https://github.com/angularWorkshop/go.git lesson-topic-29-exercise-01-middleware-chain
+cd lesson-topic-29-exercise-01-middleware-chain
+```
+
+```sh
+go version
+go build ./...
+go test -count=1 ./...
+```
+
+Some starter checks may fail until you implement the task. Start with the first clear mismatch against the task.
+
+This runs only the checks shipped in this branch. It does not replace the full course checks.
