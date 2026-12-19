@@ -1,17 +1,46 @@
 # Проверить access JWT и действительность сессии
 
-S15-T46-E02 · Стартовый проект
+**S15-T46-E02 · Стартовый проект**
 
-[Урок](https://courses.edutec.it.com/go/section/7ea23cf8-f7bc-43b5-a1f8-2922659085cf/exercise/dcd9ec36-bae2-4897-8917-5b58034bebec) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-46-exercise-02-jwt-validation) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-46-exercise-02-jwt-validation)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/7ea23cf8-f7bc-43b5-a1f8-2922659085cf/exercise/dcd9ec36-bae2-4897-8917-5b58034bebec) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-46-exercise-02-jwt-validation) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-46-exercise-02-jwt-validation) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+У корректно подписанного JWT и действующей сессии разные сроки жизни. Проверка подписи и claims нужна, но она не заменяет проверку отзыва в хранилище.
 
-Для интеграционных тестов задай `EDUTEC_TEST_DSN` на отдельную локальную PostgreSQL 17. Тесты могут менять схему и данные. Не используй базу приложения или реальные данные. В проекте есть учебная схема.
+## Карта проекта
 
-`go test -tags integration -race ./...`
+- Меняй только: `verify.go`.
+- Файлы для чтения и проверки: `database_test.go`, `family_test.go`, `go.mod`, `jwt_test.go`, `review_policy_test.go`, `schema.sql`, `provided/schema.sql`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
 
-Стартер может не пройти часть тестов до исправления. Точный контракт и входные данные смотри в уроке.
+## Что сверить в результате
 
-[Краткое условие и ограничения](TASK.ru.md)
+- Неверные `iss`, `aud` или истёкший `exp` должны приводить к отказу.
+- Пользователь из `sub` должен совпадать с владельцем сессии из `sid`.
+- После отключения тестового семейства прежний подписанный токен должен получить `401`.
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch lesson-topic-46-exercise-02-jwt-validation --single-branch https://github.com/angularWorkshop/go.git lesson-topic-46-exercise-02-jwt-validation
+cd lesson-topic-46-exercise-02-jwt-validation
+```
+
+Для работы с SQL используй **отдельную учебную PostgreSQL 17**, без реальных данных. `EDUTEC_TEST_DSN` должна указывать только на неё: проверки могут записывать и сбрасывать учебные таблицы.
+
+```sh
+go version
+go build ./...
+go test -race -count=1 ./...
+```
+
+Для `-race` нужен поддерживаемый Go-платформой C-toolchain и включённый CGO.
+
+Часть проверок стартера может не пройти до твоей правки. Начни с первого понятного расхождения с условием.
+
+Команда запускает только проверки, которые есть в этой ветке. Она не заменяет закрытые проверки курса.
+
+[Исходное условие](TASK.ru.md)
