@@ -1,17 +1,46 @@
 # Описать образ и проверки перед выпуском
 
-S16-T52-E01 · Стартовый проект
+**S16-T52-E01 · Стартовый проект**
 
-[Урок](https://courses.edutec.it.com/go/section/daec8187-1a0e-436c-8876-1488fc5401ad/exercise/ea817e4f-2edb-478c-bf70-b5744662e0ff) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-52-exercise-01-container-and-ci) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-52-exercise-01-container-and-ci)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/daec8187-1a0e-436c-8876-1488fc5401ad/exercise/ea817e4f-2edb-478c-bf70-b5744662e0ff) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-52-exercise-01-container-and-ci) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-52-exercise-01-container-and-ci) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Стартер компилируется, но нарушает доверенные проверки поставки.
 
-`go test -race ./...`
+Меняйте только Dockerfile, .dockerignore, ci.sh. Исходники Go, закреплённые зависимости и тесты предоставлены. main.go является ограниченным каталогом PostgreSQL, а не всем защищённым API. Доступны GET /healthz, /readyz и /api/v1/rooms; фильтры и запись бронирований не обещаются.
 
-Стартер может не пройти часть тестов до исправления. Точный контракт и входные данные смотри в уроке.
+Локальные команды в подготовленной native-среде: go build ./...; go vet ./...; go test -count=1 ./...; go test -race -count=1 ./...; go test -tags=integration -count=1 ./.... Для интеграции DATABASE_URL указывает на временную фикстуру. Отсутствующая инфраструктура означает ошибку, а не пропуск.
 
-Локальная команда выше покрывает только доступные проверки. Для Docker, профилирования и полного итогового сценария следуй условиям урока.
+[Исходное условие](TASK.ru.md)
 
-[Краткое условие и ограничения](TASK.ru.md)
+## Карта проекта
+
+- Меняй только: `Dockerfile`, `.dockerignore`, `ci.sh`.
+- Файлы для чтения и проверки: `app_test.go`, `go.mod`, `integration_test.go`, `lesson_test.go`, `main.go`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Что сверить в результате
+
+- секреты не попадают в слои образа и аргументы сборки
+- среда выполнения запускается не от root
+- образ действительно собран выделенной проверкой либо его статус явно помечен как не выполненный
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch lesson-topic-52-exercise-01-container-and-ci --single-branch https://github.com/angularWorkshop/go.git lesson-topic-52-exercise-01-container-and-ci
+cd lesson-topic-52-exercise-01-container-and-ci
+```
+
+```sh
+go version
+go build ./...
+go test -tags integration -count=1 ./...
+```
+
+Часть проверок стартера может не пройти до твоей правки. Начни с первого понятного расхождения с условием.
+
+Команда запускает только проверки, которые есть в этой ветке. Она не заменяет закрытые проверки курса.
