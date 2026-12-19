@@ -1,19 +1,41 @@
 # Configuring startup, readiness and shutdown
 
-S18-T59-E01 · Starter project
+**S18-T59-E01 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/2da3c908-fd71-4d36-a288-5b3e3cab85e0/exercise/d0b7e5ee-301c-42f8-9ad7-73c59b429bc5) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-59-exercise-01-final-operations) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-59-exercise-01-final-operations)
+[Edutec lesson](https://courses.edutec.it.com/go/section/2da3c908-fd71-4d36-a288-5b3e3cab85e0/exercise/d0b7e5ee-301c-42f8-9ad7-73c59b429bc5) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-59-exercise-01-final-operations) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-59-exercise-01-final-operations) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+Theory, three hints, solution walkthrough, acceptance criteria and trusted tests live one directory above. README.ru.md is the Russian version. Never use a production DSN, real keys or credentials. This is prepared course code, not a public runner or published application.
 
-Set `EDUTEC_TEST_DSN` for an isolated local PostgreSQL 17 instance. Tests may change schema and data. Do not use an application database or real data. The practice schema is included.
+[Original task notes](TASK.md)
 
-`go build ./...`
+## Project files
 
-For an output task, run `go run .` after editing and compare its output with the lesson.
+- Edit only: `ops.go`.
+- Related files and checks: `cmd/server/main.go`, `Dockerfile`, `go.mod`, `schema.sql`.
+- Go version: `1.27.4`. Check it with `go version`.
 
-The local command covers only the checks included here. Follow the lesson for Docker, profiling and full capstone requirements.
+## What to check in the result
 
-[Project instructions](TASK.md)
+- No secrets appear in logs
+- A database failure changes readiness
+- No active work remains after shutdown completes
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-59-exercise-01-final-operations --single-branch https://github.com/angularWorkshop/go.git lesson-topic-59-exercise-01-final-operations
+cd lesson-topic-59-exercise-01-final-operations
+```
+
+```sh
+go version
+go build ./...
+```
+
+This branch ships no public Go tests. `go build` checks compilation, not behaviour; compare the result against the lesson scenario. The full test suite is not part of this public project.
+
+Full environment, release, profiling, or failure scenarios require the setup described in the task. A successful local build does not establish those results.
