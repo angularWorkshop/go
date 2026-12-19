@@ -1,15 +1,40 @@
 # Keeping panic separate from successful responses
 
-S10-T29-E02 · Starter project
+**S10-T29-E02 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/ed0cdf41-d695-4c8d-af36-013d00ef676e/exercise/586f3087-f755-48c5-9bb9-cd06e84b4ac4) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-29-exercise-02-panic-boundary) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-29-exercise-02-panic-boundary)
+[Edutec lesson](https://courses.edutec.it.com/go/section/ed0cdf41-d695-4c8d-af36-013d00ef676e/exercise/586f3087-f755-48c5-9bb9-cd06e84b4ac4) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-29-exercise-02-panic-boundary) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-29-exercise-02-panic-boundary) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+Recover at a request boundary without inventing a rollback of committed responses.
 
-`go test ./...`
+Edit only lesson.go. Other source files and go.mod are supplied.
 
-The starter can fail some tests until you implement the task. The lesson gives the contract and inputs.
+Native educational practice without a published browser runner. Do not expose this unauthenticated API to the internet.
 
-[Project instructions](TASK.md)
+[Original task notes](TASK.md)
+
+## Project files
+
+- Edit only: `lesson.go`.
+- Related files and checks: `go.mod`, `lesson_test.go`, `main.go`.
+- Go version: `1.27.4`. Check it with `go version`.
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-29-exercise-02-panic-boundary --single-branch https://github.com/angularWorkshop/go.git lesson-topic-29-exercise-02-panic-boundary
+cd lesson-topic-29-exercise-02-panic-boundary
+```
+
+```sh
+go version
+go build ./...
+go test -count=1 ./...
+```
+
+Some starter checks may fail until you implement the task. Start with the first clear mismatch against the task.
+
+This runs only the checks shipped in this branch. It does not replace the full course checks.
