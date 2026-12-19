@@ -1,15 +1,45 @@
 # Explicit conversions and numeric limits
 
-S02-T04-E02 · Starter project
+**S02-T04-E02 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/2f79f18d-f50d-402b-9406-4c7657a95855/exercise/b1875392-302c-46b6-8c7d-712f6267fc1b) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-04-exercise-02-conversions-and-limits) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-04-exercise-02-conversions-and-limits)
+[Edutec lesson](https://courses.edutec.it.com/go/section/2f79f18d-f50d-402b-9406-4c7657a95855/exercise/b1875392-302c-46b6-8c7d-712f6267fc1b) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-04-exercise-02-conversions-and-limits) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-04-exercise-02-conversions-and-limits) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+Compiling starter for S02-T04-E02. Repair lost kopecks and expose what an explicit fractional conversion discards.
 
-`go build ./...`
+Required stdout, including the final newline:
 
-For an output task, run `go run .` after editing and compare its output with the lesson.
+```text
+Cost kopecks: 3897
+Whole sample hours: 3
+Discarded hours: 0.75
+```
 
-[Project instructions](TASK.md)
+Exit 0; empty stderr; format main.go with gofmt. In the embedded terminal use npm run run to see output, npm run format to apply gofmt, and npm test to run the supplied checks. The runtime automatically rechecks saved source. The grader mutates declared inputs and observes public result types and values. A fixed copy of this output is not a solution. Keep initialized inputs on separate lines and the final brace on its own line.
+
+The starter intentionally computes incorrect values. It builds but must fail the target checks.
+
+[Original task notes](TASK.md)
+
+## Project files
+
+- Edit only: `main.go`.
+- Related files and checks: `go.mod`.
+- Go version: `1.27.4`. Check it with `go version`.
+
+## Running and checking the project
+
+**In the browser:** open the lesson workspace. In its terminal, `npm run run` runs the code, `npm test` checks the exercise, and `npm run format` formats the Go file. You do not need to install Node.js on your computer.
+
+```sh
+git clone --branch lesson-topic-04-exercise-02-conversions-and-limits --single-branch https://github.com/angularWorkshop/go.git lesson-topic-04-exercise-02-conversions-and-limits
+cd lesson-topic-04-exercise-02-conversions-and-limits
+```
+
+```sh
+go version
+go build ./...
+```
+
+This branch ships no public Go tests. `go build` checks compilation, not behaviour; compare the result against the lesson scenario. The full test suite is not part of this public project.
