@@ -1,17 +1,41 @@
 # Registering users without storing passwords
 
-S15-T45-E01 · Starter project
+**S15-T45-E01 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/7ea23cf8-f7bc-43b5-a1f8-2922659085cf/exercise/e931e38b-7d54-4cee-b0ce-203a11bc7973) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-45-exercise-01-registration-passwords) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-45-exercise-01-registration-passwords)
+[Edutec lesson](https://courses.edutec.it.com/go/section/7ea23cf8-f7bc-43b5-a1f8-2922659085cf/exercise/e931e38b-7d54-4cee-b0ce-203a11bc7973) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-45-exercise-01-registration-passwords) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-45-exercise-01-registration-passwords) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+This lesson separates account creation from password handling. `Register` owns the sequence of operations; `HashPassword` and the store handle their respective responsibilities.
 
-Set `EDUTEC_TEST_DSN` for an isolated local PostgreSQL 17 instance. Tests may change schema and data. Do not use an application database or real data. The practice schema is included.
+## Project files
 
-`go build ./...`
+- Edit only: `register.go`.
+- Related files and checks: `hash.go`, `store.go`, `go.mod`, `provided/schema.sql`.
+- Go version: `1.27.4`. Check it with `go version`.
 
-For an output task, run `go run .` after editing and compare its output with the lesson.
+## What to check in the result
 
-[Project instructions](TASK.md)
+- Reject a blank name and an overlong password before inserting a user.
+- The spellings ` Anna ` and `anna` share the same uniqueness rule.
+- Check that the practice table stores only the hash record, not the plaintext password.
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-45-exercise-01-registration-passwords --single-branch https://github.com/angularWorkshop/go.git lesson-topic-45-exercise-01-registration-passwords
+cd lesson-topic-45-exercise-01-registration-passwords
+```
+
+```sh
+go version
+go build ./...
+```
+
+This branch ships no public Go tests. `go build` checks compilation, not behaviour; compare the result against the lesson scenario. The full test suite is not part of this public project.
+
+For your own integration check, use a separate practice PostgreSQL database and the schema in `provided/schema.sql`. Do not connect the application database: the build command does not execute database queries.
+
+[Original task notes](TASK.md)
