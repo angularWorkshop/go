@@ -1,15 +1,48 @@
 # Передать отмену через context.Context
 
-S11-T33-E01 · Стартовый проект
+**S11-T33-E01 · Стартовый проект**
 
-[Урок](https://courses.edutec.it.com/go/section/fbd8c55e-25bc-46bd-8619-b2afbb65ffd0/exercise/d3f81e6d-26dd-4b7d-9db7-f99b78188cd8) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-33-exercise-01-context-deadline) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-33-exercise-01-context-deadline)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/fbd8c55e-25bc-46bd-8619-b2afbb65ffd0/exercise/d3f81e6d-26dd-4b7d-9db7-f99b78188cd8) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-33-exercise-01-context-deadline) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-33-exercise-01-context-deadline) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Добавить контекст в сервис и HTTP-клиент через NewRequestWithContext.
 
-`go test -race ./...`
+Меняйте только lesson.go. Остальные исходники, тесты и модуль предоставлены.
 
-Стартер может не пройти часть тестов до исправления. Точный контракт и входные данные смотри в уроке.
+Нужен native Go с CGO и C-компилятором. Локальная проверка не означает публикацию browser-runner. Не заменяйте реальный race detector обычным успешным запуском.
 
-[Краткое условие и ограничения](TASK.ru.md)
+[Исходное условие](TASK.ru.md)
+
+## Карта проекта
+
+- Меняй только: `lesson.go`.
+- Файлы для чтения и проверки: `go.mod`, `lesson_test.go`, `main.go`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Что сверить в результате
+
+- Отмена прерывает ожидание
+- Причина ошибки различима
+- request.Context передан дальше вместо context.Background
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch lesson-topic-33-exercise-01-context-deadline --single-branch https://github.com/angularWorkshop/go.git lesson-topic-33-exercise-01-context-deadline
+cd lesson-topic-33-exercise-01-context-deadline
+```
+
+```sh
+go version
+go build ./...
+go test -race -count=1 ./...
+```
+
+Для `-race` нужен поддерживаемый Go-платформой C-toolchain и включённый CGO.
+
+Часть проверок стартера может не пройти до твоей правки. Начни с первого понятного расхождения с условием.
+
+Команда запускает только проверки, которые есть в этой ветке. Она не заменяет закрытые проверки курса.

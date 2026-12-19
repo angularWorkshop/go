@@ -1,15 +1,42 @@
 # Propagating cancellation with context.Context
 
-S11-T33-E01 · Starter project
+**S11-T33-E01 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/fbd8c55e-25bc-46bd-8619-b2afbb65ffd0/exercise/d3f81e6d-26dd-4b7d-9db7-f99b78188cd8) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-33-exercise-01-context-deadline) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-33-exercise-01-context-deadline)
+[Edutec lesson](https://courses.edutec.it.com/go/section/fbd8c55e-25bc-46bd-8619-b2afbb65ffd0/exercise/d3f81e6d-26dd-4b7d-9db7-f99b78188cd8) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-33-exercise-01-context-deadline) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-33-exercise-01-context-deadline) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+Carry request cancellation through an application call into the HTTP client.
 
-`go test -race ./...`
+Edit only lesson.go. Other source, tests, and the module are supplied.
 
-The starter can fail some tests until you implement the task. The lesson gives the contract and inputs.
+Native Go with CGO and a C compiler is required. Local verification does not establish a published browser runner. An ordinary successful run is not a race-detector substitute.
 
-[Project instructions](TASK.md)
+[Original task notes](TASK.md)
+
+## Project files
+
+- Edit only: `lesson.go`.
+- Related files and checks: `go.mod`, `lesson_test.go`, `main.go`.
+- Go version: `1.27.4`. Check it with `go version`.
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-33-exercise-01-context-deadline --single-branch https://github.com/angularWorkshop/go.git lesson-topic-33-exercise-01-context-deadline
+cd lesson-topic-33-exercise-01-context-deadline
+```
+
+```sh
+go version
+go build ./...
+go test -race -count=1 ./...
+```
+
+`-race` needs a supported Go/C toolchain with CGO enabled.
+
+Some starter checks may fail until you implement the task. Start with the first clear mismatch against the task.
+
+This runs only the checks shipped in this branch. It does not replace the full course checks.
