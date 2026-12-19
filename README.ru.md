@@ -1,15 +1,45 @@
 # Проект: консольный каталог с импортом и отчётом
 
-S07-T21-E02 · Эталонное решение
+**S07-T21-E02 · Эталонное решение**
 
-[Урок](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/215e0fc3-2b15-49dc-9de5-c0b17ce17460) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-21-exercise-02-catalog-cli) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-21-exercise-02-catalog-cli)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/215e0fc3-2b15-49dc-9de5-c0b17ce17460) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-21-exercise-02-catalog-cli) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-21-exercise-02-catalog-cli) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Меняй только cli.go; остальные файлы предоставлены. Команды: gofmt -w cli.go; go test -count=1 ./... . Go 1.27.4, без внешних зависимостей.
 
-`go build ./...`
+Проект проверен локально нативным Go. Браузерная среда этого раздела пока не опубликована. Доверенные тесты хранятся отдельно и подключаются проверяющей средой; отсутствие тестов в стартовом проекте не означает прохождение задания.
 
-Для задания с выводом запускай `go run .` после исправления и сравни результат с ожидаемым в уроке.
+[Исходное условие](TASK.ru.md)
 
-[Краткое условие и ограничения](TASK.ru.md)
+## Карта проекта
+
+- Реализация в эталоне: `cli.go`.
+- Файлы для чтения и проверки: `cmd/roombook/main.go`, `go.mod`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Как читать решение
+
+Сравни прежде всего `cli.go` с тем же файлом в стартере. Вспомогательные файлы задают границы задачи: их не нужно переписывать, чтобы получить тот же результат.
+
+## Что сверить в результате
+
+- Для успешной команды exit 0
+- Ошибки идут в stderr с ненулевым exit
+- CLI использует уже написанные функции, а не их копии
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch answer-topic-21-exercise-02-catalog-cli --single-branch https://github.com/angularWorkshop/go.git answer-topic-21-exercise-02-catalog-cli
+cd answer-topic-21-exercise-02-catalog-cli
+```
+
+```sh
+go version
+go build ./...
+```
+
+В этой ветке нет открытых Go-тестов. `go build` проверяет сборку, но не поведение: сверяй результат по сценарию урока. Полный набор проверок не входит в публичный проект.

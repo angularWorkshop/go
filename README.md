@@ -1,15 +1,39 @@
 # Project: a catalog CLI with import and reports
 
-S07-T21-E02 · Reference solution
+**S07-T21-E02 · Reference solution**
 
-[Lesson](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/215e0fc3-2b15-49dc-9de5-c0b17ce17460) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-21-exercise-02-catalog-cli) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-21-exercise-02-catalog-cli)
+[Edutec lesson](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/215e0fc3-2b15-49dc-9de5-c0b17ce17460) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-21-exercise-02-catalog-cli) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-21-exercise-02-catalog-cli) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+Edit only cli.go; other files are provided. Commands: gofmt -w cli.go; go test -count=1 ./... . Go 1.27.4, no external dependencies.
 
-`go build ./...`
+This project is verified locally using native Go. The browser environment for this section is not published yet. Trusted tests are stored separately and supplied by the verifier; no tests in a starter project does not mean the exercise passed.
 
-For an output task, run `go run .` after editing and compare its output with the lesson.
+[Original task notes](TASK.md)
 
-[Project instructions](TASK.md)
+## Project files
+
+- Reference implementation: `cli.go`.
+- Related files and checks: `cmd/roombook/main.go`, `go.mod`.
+- Go version: `1.27.4`. Check it with `go version`.
+
+## Reading the solution
+
+Compare `cli.go` against the starter first. The support files define the task boundary; you should not have to rewrite them to reach the same result.
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch answer-topic-21-exercise-02-catalog-cli --single-branch https://github.com/angularWorkshop/go.git answer-topic-21-exercise-02-catalog-cli
+cd answer-topic-21-exercise-02-catalog-cli
+```
+
+```sh
+go version
+go build ./...
+```
+
+This branch ships no public Go tests. `go build` checks compilation, not behaviour; compare the result against the lesson scenario. The full test suite is not part of this public project.
