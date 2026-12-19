@@ -1,15 +1,42 @@
 # Missing values versus zero values
 
-S05-T14-E02 · Starter project
+**S05-T14-E02 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/93561f60-7e90-4d4e-b146-c4d22ac366d3/exercise/3a03bd0b-c076-43f0-a18a-1edf0b468937) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-14-exercise-02-optional-values) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-14-exercise-02-optional-values)
+[Edutec lesson](https://courses.edutec.it.com/go/section/93561f60-7e90-4d4e-b146-c4d22ac366d3/exercise/3a03bd0b-c076-43f0-a18a-1edf0b468937) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-14-exercise-02-optional-values) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-14-exercise-02-optional-values) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+The starter treats zero as absent, skips price validation and returns the same room.
 
-`go build ./...`
+A pointer field tells absent from zero, and validating before applying makes a patch atomic.
 
-For an output task, run `go run .` after editing and compare its output with the lesson.
+Изменяй только main.go. Публичное соглашение: RoomPatch { Capacity *int; PriceCents *int64 }; ApplyPatch(room Room, patch RoomPatch) (Room,error).
+Edit only main.go. Public agreement: RoomPatch { Capacity *int; PriceCents *int64 }; ApplyPatch(room Room, patch RoomPatch) (Room,error).
 
-[Project instructions](TASK.md)
+```text
+199 0 8 <nil>
+```
+
+[Original task notes](TASK.md)
+
+## Project files
+
+- Edit only: `main.go`.
+- Related files and checks: `go.mod`.
+- Go version: `1.27.4`. Check it with `go version`.
+
+## Running and checking the project
+
+**In the browser:** open the lesson workspace. In its terminal, `npm run run` runs the code, `npm test` checks the exercise, and `npm run format` formats the Go file. You do not need to install Node.js on your computer.
+
+```sh
+git clone --branch lesson-topic-14-exercise-02-optional-values --single-branch https://github.com/angularWorkshop/go.git lesson-topic-14-exercise-02-optional-values
+cd lesson-topic-14-exercise-02-optional-values
+```
+
+```sh
+go version
+go build ./...
+```
+
+This branch ships no public Go tests. `go build` checks compilation, not behaviour; compare the result against the lesson scenario. The full test suite is not part of this public project.
