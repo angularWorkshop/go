@@ -1,15 +1,48 @@
 # Кто закрывает канал и что значит range
 
-S11-T32-E02 · Стартовый проект
+**S11-T32-E02 · Стартовый проект**
 
-[Урок](https://courses.edutec.it.com/go/section/fbd8c55e-25bc-46bd-8619-b2afbb65ffd0/exercise/fe592a70-a6c0-44ce-9c3b-77906c7a8473) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-32-exercise-02-channel-close) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-32-exercise-02-channel-close)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/fbd8c55e-25bc-46bd-8619-b2afbb65ffd0/exercise/fe592a70-a6c0-44ce-9c3b-77906c7a8473) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-32-exercise-02-channel-close) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-32-exercise-02-channel-close) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Собрать производителя списка комнат и потребителя с завершением после close.
 
-`go test -race ./...`
+Меняйте только lesson.go. Остальные исходники, тесты и модуль предоставлены.
 
-Стартер может не пройти часть тестов до исправления. Точный контракт и входные данные смотри в уроке.
+Нужен native Go с CGO и C-компилятором. Локальная проверка не означает публикацию browser-runner. Не заменяйте реальный race detector обычным успешным запуском.
 
-[Краткое условие и ограничения](TASK.ru.md)
+[Исходное условие](TASK.ru.md)
+
+## Карта проекта
+
+- Меняй только: `lesson.go`.
+- Файлы для чтения и проверки: `go.mod`, `lesson_test.go`, `main.go`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Что сверить в результате
+
+- Потребитель завершается после данных
+- Нет отправки в закрытый канал
+- Нулевое значение отличено от закрытия через ok
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch lesson-topic-32-exercise-02-channel-close --single-branch https://github.com/angularWorkshop/go.git lesson-topic-32-exercise-02-channel-close
+cd lesson-topic-32-exercise-02-channel-close
+```
+
+```sh
+go version
+go build ./...
+go test -race -count=1 ./...
+```
+
+Для `-race` нужен поддерживаемый Go-платформой C-toolchain и включённый CGO.
+
+Часть проверок стартера может не пройти до твоей правки. Начни с первого понятного расхождения с условием.
+
+Команда запускает только проверки, которые есть в этой ветке. Она не заменяет закрытые проверки курса.
