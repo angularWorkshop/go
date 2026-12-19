@@ -1,15 +1,48 @@
 # Обработать очередь без goroutine на каждый элемент
 
-S12-T34-E01 · Стартовый проект
+**S12-T34-E01 · Стартовый проект**
 
-[Урок](https://courses.edutec.it.com/go/section/6d12b8c5-8629-4883-8bc1-218866167cf6/exercise/bb3a8a2e-121b-4cfb-9bcf-bd91c6127e56) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-34-exercise-01-bounded-workers) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-34-exercise-01-bounded-workers)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/6d12b8c5-8629-4883-8bc1-218866167cf6/exercise/bb3a8a2e-121b-4cfb-9bcf-bd91c6127e56) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-34-exercise-01-bounded-workers) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-34-exercise-01-bounded-workers) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Реализовать обработку отчётов N работниками с сохранением исходного порядка результата.
 
-`go test -race ./...`
+Меняйте только lesson.go. Остальные исходники, тесты и модуль предоставлены.
 
-Стартер может не пройти часть тестов до исправления. Точный контракт и входные данные смотри в уроке.
+Нужен native Go с CGO и C-компилятором. Локальная проверка не означает публикацию browser-runner. Не заменяйте реальный race detector обычным успешным запуском.
 
-[Краткое условие и ограничения](TASK.ru.md)
+[Исходное условие](TASK.ru.md)
+
+## Карта проекта
+
+- Меняй только: `lesson.go`.
+- Файлы для чтения и проверки: `go.mod`, `lesson_test.go`, `main.go`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Что сверить в результате
+
+- Одновременно работает не больше N
+- Все результаты на своих местах
+- N<=0 отклоняется без зависания
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch lesson-topic-34-exercise-01-bounded-workers --single-branch https://github.com/angularWorkshop/go.git lesson-topic-34-exercise-01-bounded-workers
+cd lesson-topic-34-exercise-01-bounded-workers
+```
+
+```sh
+go version
+go build ./...
+go test -race -count=1 ./...
+```
+
+Для `-race` нужен поддерживаемый Go-платформой C-toolchain и включённый CGO.
+
+Часть проверок стартера может не пройти до твоей правки. Начни с первого понятного расхождения с условием.
+
+Команда запускает только проверки, которые есть в этой ветке. Она не заменяет закрытые проверки курса.
