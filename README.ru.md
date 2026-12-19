@@ -1,15 +1,47 @@
 # Собрать список: array, slice, append и range
 
-S04-T10-E01 · Стартовый проект
+**S04-T10-E01 · Стартовый проект**
 
-[Урок](https://courses.edutec.it.com/go/section/266c6faf-5a30-4880-89fe-7848a2b4ecaf/exercise/8f28b8c7-4504-434b-bb8f-3a0567366f7c) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-10-exercise-01-slice-basics) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-10-exercise-01-slice-basics)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/266c6faf-5a30-4880-89fe-7848a2b4ecaf/exercise/8f28b8c7-4504-434b-bb8f-3a0567366f7c) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-10-exercise-01-slice-basics) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-10-exercise-01-slice-basics) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Старт теряет третий аргумент в BuildSeats и складывает индексы вместо значений в SumSeats.
 
-`go build ./...`
+Срез хранит элементы, а sum считает по элементам, а не по индексам.
 
-Для задания с выводом запускай `go run .` после исправления и сравни результат с ожидаемым в уроке.
+Изменяй только main.go. Публичное соглашение: BuildSeats(first, second, extra int) []int; SumSeats(values []int) int.
 
-[Краткое условие и ограничения](TASK.ru.md)
+```text
+[4 7 2] 13
+```
+
+[Исходное условие](TASK.ru.md)
+
+## Карта проекта
+
+- Меняй только: `main.go`.
+- Файлы для чтения и проверки: `go.mod`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Что сверить в результате
+
+- Суммирование работает для nil и пустого среза
+- BuildSeats сохраняет третий аргумент в независимом срезе
+- Сумма считается по элементам и не меняет вход
+
+## Запуск и проверки
+
+**В браузере:** открой практику в уроке. В терминале редактора `npm run run` запускает код, `npm test` проверяет задание, а `npm run format` форматирует Go-файл. Node.js для этого на компьютер ставить не нужно.
+
+```sh
+git clone --branch lesson-topic-10-exercise-01-slice-basics --single-branch https://github.com/angularWorkshop/go.git lesson-topic-10-exercise-01-slice-basics
+cd lesson-topic-10-exercise-01-slice-basics
+```
+
+```sh
+go version
+go build ./...
+```
+
+В этой ветке нет открытых Go-тестов. `go build` проверяет сборку, но не поведение: сверяй результат по сценарию урока. Полный набор проверок не входит в публичный проект.
