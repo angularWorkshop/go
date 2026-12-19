@@ -1,15 +1,45 @@
 # Сохранить файл без выхода за рабочую папку
 
-S07-T20-E02 · Эталонное решение
+**S07-T20-E02 · Эталонное решение**
 
-[Урок](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/c87db6d1-e587-4e64-99cd-9bf2ad48b717) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-20-exercise-02-safe-files) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-20-exercise-02-safe-files)
+[Урок на Edutec](https://courses.edutec.it.com/go/section/a22091ee-9b5f-47e9-94f5-e10edbdaa7e2/exercise/c87db6d1-e587-4e64-99cd-9bf2ad48b717) · [Задание](https://github.com/angularWorkshop/go/tree/lesson-topic-20-exercise-02-safe-files) · [Решение](https://github.com/angularWorkshop/go/tree/answer-topic-20-exercise-02-safe-files) · [English](README.md)
 
-## Как запустить
+## Что здесь нужно сделать
 
-Открой ветку локально и используй версию Go из `go.mod`.
+Полное условие: theory.md. Меняй только files.go. Остальные исходники и проверки предоставлены. Команды: gofmt -w files.go; go test -count=1 ./... . Go 1.27.4, без сети. Файловые проверки создают только собственные временные папки.
 
-`go build ./...`
+Браузерный native-runner для этого проекта ещё не опубликован. Локальное выполнение не является подтверждением работы на сайте.
 
-Для задания с выводом запускай `go run .` после исправления и сравни результат с ожидаемым в уроке.
+[Исходное условие](TASK.ru.md)
 
-[Краткое условие и ограничения](TASK.ru.md)
+## Карта проекта
+
+- Реализация в эталоне: `files.go`.
+- Файлы для чтения и проверки: `go.mod`.
+- Версия Go: `1.27.4`. Проверь командой `go version`.
+
+## Как читать решение
+
+Сравни прежде всего `files.go` с тем же файлом в стартере. Вспомогательные файлы задают границы задачи: их не нужно переписывать, чтобы получить тот же результат.
+
+## Что сверить в результате
+
+- Путь ../ и абсолютный путь отклоняются
+- Файл с плохим JSON не портит прежний каталог
+- Все файлы создаются только в временной папке job
+
+## Запуск и проверки
+
+**Локально:** клонируй именно эту ветку. Встроенный запуск для этого задания не подключён.
+
+```sh
+git clone --branch answer-topic-20-exercise-02-safe-files --single-branch https://github.com/angularWorkshop/go.git answer-topic-20-exercise-02-safe-files
+cd answer-topic-20-exercise-02-safe-files
+```
+
+```sh
+go version
+go build ./...
+```
+
+В этой ветке нет открытых Go-тестов. `go build` проверяет сборку, но не поведение: сверяй результат по сценарию урока. Полный набор проверок не входит в публичный проект.
