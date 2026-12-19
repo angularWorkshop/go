@@ -1,15 +1,40 @@
 # Parsing filters, sorting and pagination
 
-S09-T27-E01 · Starter project
+**S09-T27-E01 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/928e79ad-610b-493d-8521-8042cf5cc3d5/exercise/12ac95c5-d8f3-46b1-8bd4-928932bbce61) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-27-exercise-01-query-pagination) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-27-exercise-01-query-pagination)
+[Edutec lesson](https://courses.edutec.it.com/go/section/928e79ad-610b-493d-8521-8042cf5cc3d5/exercise/12ac95c5-d8f3-46b1-8bd4-928932bbce61) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-27-exercise-01-query-pagination) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-27-exercise-01-query-pagination) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+Filter, deterministically sort, count and paginate the room catalogue.
 
-`go test ./...`
+Edit only lesson.go; provided checks do not replace the environment’s trusted assessment.
 
-The starter can fail some tests until you implement the task. The lesson gives the contract and inputs.
+This educational API has no authorization. Do not expose it to the internet. Checks are local; the native browser runner is not connected yet.
 
-[Project instructions](TASK.md)
+[Original task notes](TASK.md)
+
+## Project files
+
+- Edit only: `lesson.go`.
+- Related files and checks: `go.mod`, `lesson_test.go`, `main.go`.
+- Go version: `1.27.4`. Check it with `go version`.
+
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-27-exercise-01-query-pagination --single-branch https://github.com/angularWorkshop/go.git lesson-topic-27-exercise-01-query-pagination
+cd lesson-topic-27-exercise-01-query-pagination
+```
+
+```sh
+go version
+go build ./...
+go test -count=1 ./...
+```
+
+Some starter checks may fail until you implement the task. Start with the first clear mismatch against the task.
+
+This runs only the checks shipped in this branch. It does not replace the full course checks.
