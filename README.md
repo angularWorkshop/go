@@ -1,17 +1,40 @@
 # Applying migrations once and detecting drift
 
-S14-T42-E01 · Starter project
+**S14-T42-E01 · Starter project**
 
-[Lesson](https://courses.edutec.it.com/go/section/4cfb6be3-d7f6-4259-b054-473b4258b678/exercise/0768a6f7-f0d5-4dca-869b-1e32064e2608) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-42-exercise-01-migration-runner) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-42-exercise-01-migration-runner)
+[Edutec lesson](https://courses.edutec.it.com/go/section/4cfb6be3-d7f6-4259-b054-473b4258b678/exercise/0768a6f7-f0d5-4dca-869b-1e32064e2608) · [Starter](https://github.com/angularWorkshop/go/tree/lesson-topic-42-exercise-01-migration-runner) · [Solution](https://github.com/angularWorkshop/go/tree/answer-topic-42-exercise-01-migration-runner) · [Русский](README.ru.md)
 
-## Local setup
+## What you will do
 
-Check out this branch locally and use the Go version declared in `go.mod`.
+Edit only lesson.go. EDUTEC_TEST_DSN must address the supplied disposable database, never production.
 
-Set `EDUTEC_TEST_DSN` for an isolated local PostgreSQL 17 instance. Tests may change schema and data. Do not use an application database or real data. The practice schema is included.
+[Original task notes](TASK.md)
 
-`go test -tags integration -race ./...`
+## Project files
 
-The starter can fail some tests until you implement the task. The lesson gives the contract and inputs.
+- Edit only: `lesson.go`.
+- Related files and checks: `fixture_test.go`, `go.mod`, `integration_test.go`, `main.go`, `schema.sql`, `provided/schema.sql`.
+- Go version: `1.27.4`. Check it with `go version`.
 
-[Project instructions](TASK.md)
+## Running and checking the project
+
+**Locally:** clone this branch. This exercise does not have an in-browser runner.
+
+```sh
+git clone --branch lesson-topic-42-exercise-01-migration-runner --single-branch https://github.com/angularWorkshop/go.git lesson-topic-42-exercise-01-migration-runner
+cd lesson-topic-42-exercise-01-migration-runner
+```
+
+For SQL work, use a **separate PostgreSQL 17 practice database** with no real data. `EDUTEC_TEST_DSN` must point only to that database: checks may write to or reset its practice tables.
+
+```sh
+go version
+go build ./...
+go test -race -tags integration -count=1 ./...
+```
+
+`-race` needs a supported Go/C toolchain with CGO enabled.
+
+Some starter checks may fail until you implement the task. Start with the first clear mismatch against the task.
+
+This runs only the checks shipped in this branch. It does not replace the full course checks.
